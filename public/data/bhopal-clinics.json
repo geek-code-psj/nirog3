@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bpl-clinic-1",
+    "name": "AIIMS Bhopal",
+    "type": "GOVERNMENT",
+    "address": "Saket Nagar, Bhopal, Madhya Pradesh 462020",
+    "phone": "+91 755 267 2322",
+    "services": ["General Medicine", "Emergency Care", "Surgery"]
+  },
+  {
+    "id": "bpl-clinic-2",
+    "name": "Bansal Hospital",
+    "type": "PRIVATE",
+    "address": "Chuna Bhatti, Bhopal, Madhya Pradesh 462016",
+    "phone": "+91 755 408 6000",
+    "services": ["Cardiology", "Neurology", "24/7 Emergency"]
+  },
+  {
+    "id": "bpl-clinic-3",
+    "name": "Chirayu Medical College & Hospital",
+    "type": "PRIVATE",
+    "address": "Bhopal-Indore Highway, Near Bairagarh, Bhopal, Madhya Pradesh 462030",
+    "phone": "+91 755 667 9191",
+    "services": ["Oncology", "Pediatrics", "Trauma Center"]
+  },
+  {
+    "id": "bpl-clinic-4",
+    "name": "Hamidia Hospital",
+    "type": "GOVERNMENT",
+    "address": "Sultania Rd, Shahjahanabad, Bhopal, Madhya Pradesh 462001",
+    "phone": "+91 755 412 3456",
+    "services": ["Multi-speciality", "Government Services", "Emergency Ward"]
+  }
+]
