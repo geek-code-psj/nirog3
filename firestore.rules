@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check if a user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to get the user's role from the users collection
+    function getUserRole(userId) {
+      return get(/databases/$(database)/documents/users/$(userId)).data.role;
+    }
+    
+    // Helper function to check if the requesting user is a doctor
+    function isDoctor() {
+      return isAuthenticated() && getUserRole(request.auth.uid) == 'doctor';
+    }
+    
+    // Helper function to check if the record is shared with the requesting doctor
+    function isSharedWithDoctor(record) {
+      return isDoctor() && request.auth.uid in record.data.sharedWith;
+    }
+
+    // Users can read their own profile, and any authenticated user can create one.
+    // No one can delete user profiles, and users can only update their own name.
+    match /users/{userId} {
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && request.auth.uid == userId && request.resource.data.keys().hasOnly(['name']);
+      allow delete: if false;
+    }
+
+    // Doctors, Clinics, and Learning Content are public and readable by anyone.
+    // Writing should be restricted to admin roles in a real application.
+    // For now, we'll prevent all client-side writes to these collections for safety.
+    match /doctors/{doctorId} {
+      allow read: if true;
+      allow write: if false; // Should be managed by an admin SDK
+    }
+    
+    match /clinics/{clinicId} {
+      allow read: if true;
+      allow write: if false; // Should be managed by an admin SDK
+    }
+
+    match /learningContent/{contentId} {
+      allow read: if true;
+      allow write: if false; // Should be managed by an admin SDK
+    }
+
+    // Medical Records can be created, managed, and deleted by the owner.
+    // They can be read by the owner and any doctor they are shared with.
+    match /records/{userId}/{recordId} {
+      allow read: if (isAuthenticated() && request.auth.uid == userId) || isSharedWithDoctor(get(/databases/$(database)/documents/records/$(userId)/$(recordId)));
+      allow create, update, delete: if isAuthenticated() && request.auth.uid == userId;
+    }
+  }
+}
