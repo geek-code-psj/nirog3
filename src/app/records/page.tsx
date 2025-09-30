@@ -18,6 +18,7 @@ import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/context/auth-context';
 import { uploadRecord, fetchRecords, deleteRecord, updateRecordSharing } from '@/lib/firebase/records';
+import { getDoc } from 'firebase/firestore';
 
 export default function RecordsPage() {
   const { user } = useAuth();
@@ -96,7 +97,7 @@ export default function RecordsPage() {
   const filteredRecords = useMemo(() => {
     let filtered = records
       .filter(r => filters.type === 'all' || r.type === filters.type)
-      .filter(r => r.title.toLowerCase().includes(filters.query.toLowerCase()) || r.tags.some(t => t.toLowerCase().includes(filters.query.toLowerCase())));
+      .filter(r => r.title.toLowerCase().includes(filters.query.toLowerCase()) || (r.tags && r.tags.some(t => t.toLowerCase().includes(filters.query.toLowerCase()))));
 
     switch (filters.sortBy) {
       case 'date-asc':
