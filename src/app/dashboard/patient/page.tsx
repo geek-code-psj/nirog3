@@ -6,17 +6,30 @@ import { useAuth } from '@/context/auth-context';
 import { useTranslation } from '@/hooks/use-translation';
 import { BookOpen, FileText, HeartPulse, Stethoscope } from 'lucide-react';
 import DoctorCard from '@/components/doctor-card';
-import { mockDoctors } from '@/lib/mocks/doctors';
+import { useEffect, useState } from 'react';
+import { Doctor } from '@/lib/types';
+import { fetchDoctors } from '@/lib/firebase/doctors';
 
 export default function PatientDashboard() {
     const { user } = useAuth();
     const { t } = useTranslation();
+    const [nextAppointmentDoctor, setNextAppointmentDoctor] = useState<Doctor | null>(null);
 
-    const nextAppointment = {
-        doctor: mockDoctors[0],
-        date: '2024-08-15',
+    useEffect(() => {
+        // In a real app, you'd fetch the user's actual next appointment.
+        // For now, we'll just show the first doctor from the list.
+        fetchDoctors().then(doctors => {
+            if (doctors.length > 0) {
+                setNextAppointmentDoctor(doctors[0]);
+            }
+        });
+    }, []);
+
+    const nextAppointment = nextAppointmentDoctor ? {
+        doctor: nextAppointmentDoctor,
+        date: '2024-08-15', // This would also come from real data
         time: '11:30 AM'
-    };
+    } : null;
 
     return (
         <div className="container mx-auto px-4 py-8 md:py-12">
@@ -32,14 +45,20 @@ export default function PatientDashboard() {
                             <CardTitle>{t('nextAppointment')}</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <DoctorCard doctor={nextAppointment.doctor} showBookButton={false}/>
-                             <div className="mt-4 p-4 bg-secondary rounded-lg flex justify-between items-center">
-                                <div>
-                                    <p className="font-semibold">{new Date(nextAppointment.date).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
-                                    <p className="text-muted-foreground">{nextAppointment.time}</p>
-                                </div>
-                                <Button variant="outline">Reschedule</Button>
-                            </div>
+                            {nextAppointment ? (
+                                <>
+                                    <DoctorCard doctor={nextAppointment.doctor} showBookButton={false}/>
+                                    <div className="mt-4 p-4 bg-secondary rounded-lg flex justify-between items-center">
+                                        <div>
+                                            <p className="font-semibold">{new Date(nextAppointment.date).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                                            <p className="text-muted-foreground">{nextAppointment.time}</p>
+                                        </div>
+                                        <Button variant="outline">Reschedule</Button>
+                                    </div>
+                                </>
+                            ) : (
+                                <p>No upcoming appointments.</p>
+                            )}
                         </CardContent>
                     </Card>
                     <Card>
@@ -79,7 +98,7 @@ export default function PatientDashboard() {
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <div className="p-2 bg-blue-100 rounded-full"><Stethoscope className="w-4 h-4 text-blue-600"/></div>
-                                    <p>Booked appointment with <span className="font-semibold">{mockDoctors[1].name}</span></p>
+                                    <p>Booked appointment with <span className="font-semibold">Dr. Rajesh Gupta</span></p>
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <div className="p-2 bg-purple-100 rounded-full"><BookOpen className="w-4 h-4 text-purple-600"/></div>

@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Doctor } from '@/lib/types';
-import { doctors as allDoctors } from '@/lib/data';
+import { fetchDoctors } from '@/lib/firebase/doctors';
 import DoctorCard from '@/components/doctor-card';
 import SearchForm from '@/components/search-form';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export interface SearchFilters {
   symptom: string;
@@ -13,11 +14,23 @@ export interface SearchFilters {
 }
 
 export default function SearchPage() {
+  const [allDoctors, setAllDoctors] = useState<Doctor[]>([]);
+  const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState<SearchFilters>({
     symptom: '',
     specialty: 'all',
     location: '',
   });
+  
+  useEffect(() => {
+    async function loadDoctors() {
+        setLoading(true);
+        const doctors = await fetchDoctors();
+        setAllDoctors(doctors);
+        setLoading(false);
+    }
+    loadDoctors();
+  }, [])
 
   const filteredDoctors = useMemo(() => {
     return allDoctors.filter((doctor) => {
@@ -29,15 +42,13 @@ export default function SearchPage() {
         filters.location === '' ||
         doctor.location.toLowerCase().includes(filters.location.toLowerCase());
 
-      // Symptom search is complex and would typically involve a more advanced backend search.
-      // Here, we simulate it by checking if the symptom appears in the specialty.
       const symptomMatch =
         filters.symptom === '' ||
         doctor.specialty.toLowerCase().includes(filters.symptom.toLowerCase());
 
       return specialtyMatch && locationMatch && symptomMatch;
     });
-  }, [filters]);
+  }, [filters, allDoctors]);
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-8 md:py-12">
@@ -54,7 +65,19 @@ export default function SearchPage() {
         </aside>
 
         <main className="lg:col-span-3">
-          {filteredDoctors.length > 0 ? (
+          {loading ? (
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[...Array(4)].map((_, i) => (
+                    <div key={i} className="flex flex-col space-y-3">
+                        <Skeleton className="h-48 w-full rounded-xl" />
+                        <div className="space-y-2">
+                            <Skeleton className="h-4 w-3/4" />
+                            <Skeleton className="h-4 w-1/2" />
+                        </div>
+                    </div>
+                ))}
+            </div>
+          ) : filteredDoctors.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {filteredDoctors.map((doctor) => (
                 <DoctorCard key={doctor.id} doctor={doctor} />

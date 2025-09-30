@@ -7,13 +7,13 @@ import BhashiniTranslator from '@/components/bhashini-translator';
 import placeholderImages from '@/lib/placeholder-images.json';
 import { ArrowRight, HeartPulse, Stethoscope, BookOpen } from 'lucide-react';
 import DoctorCard from '@/components/doctor-card';
-import { mockDoctors } from '@/lib/mocks/doctors';
+import { fetchDoctors } from '@/lib/firebase/doctors';
 import ContentTile from '@/components/content-tile';
 import { mockLearningContent } from '@/lib/mocks/learning';
 
-export default function Home() {
+export default async function Home() {
   const heroImage = placeholderImages.find((img) => img.id === 'hero-1');
-  const featuredDoctors = mockDoctors.slice(0, 3);
+  const featuredDoctors = (await fetchDoctors()).slice(0, 3);
   const featuredContent = mockLearningContent.slice(0, 3);
 
   return (
