@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useRouter } from 'next/navigation';
+import { doc, setDoc } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,7 +17,7 @@ import { Loader2 } from 'lucide-react';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useTranslation } from '@/hooks/use-translation';
 
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from 'firebase/auth';
 
 const loginSchema = z.object({
@@ -72,12 +73,19 @@ export default function AuthForm() {
     setLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
+      const { user } = userCredential;
       
-      // TODO: In a real app, you would store the role in your database (e.g., Firestore)
-      // associated with the user's UID. We are not doing that here as per instructions.
-      // await db.collection('users').doc(userCredential.user.uid).set({ role: values.role });
-      
-      await updateProfile(userCredential.user, { displayName: values.name });
+      // Update Firebase Auth profile
+      await updateProfile(user, { displayName: values.name });
+
+      // Create user document in Firestore
+      const userDocRef = doc(db, 'users', user.uid);
+      await setDoc(userDocRef, {
+        uid: user.uid,
+        name: values.name,
+        email: values.email,
+        role: values.role,
+      });
 
       toast({
         title: t('signupSuccessTitle'),

@@ -27,6 +27,7 @@ export interface MedicalRecord {
   tags: string[];
   fileUrl: string;
   sharedWith: string[]; // doctor ids
+  userId: string;
 }
 
 export interface TimeSlot {
@@ -49,4 +50,11 @@ export interface MCQ {
     question: string;
     options: string[];
     correctAnswer: number;
+}
+
+export interface UserProfile {
+    uid: string;
+    name: string;
+    email: string;
+    role: 'patient' | 'doctor' | 'student' | 'admin';
 }

@@ -3,18 +3,14 @@
 import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { User as FirebaseAuthUser } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
 import { useAuthState } from 'react-firebase-hooks/auth';
+import { doc, getDoc } from 'firebase/firestore';
+import { UserProfile } from '@/lib/types';
 
-interface User {
-  uid: string;
-  name: string | null;
-  email: string | null;
-  role: 'patient' | 'doctor' | 'student' | 'admin';
-}
 
 interface AuthContextType {
-  user: User | null;
+  user: UserProfile | null;
   firebaseUser: FirebaseAuthUser | null | undefined;
   isAuthenticated: boolean;
   loading: boolean;
@@ -23,30 +19,37 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// TODO: In a real app, the user role would come from a database (e.g., Firestore)
-// based on the user's UID. For this demo, we'll assign a role based on email.
-const getRoleFromEmail = (email: string | null): User['role'] => {
-    if (!email) return 'patient';
-    if (email.includes('doctor')) return 'doctor';
-    if (email.includes('student')) return 'student';
-    if (email.includes('admin')) return 'admin';
-    return 'patient';
-}
-
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<UserProfile | null>(null);
   const [firebaseUser, loading, error] = useAuthState(auth);
   const router = useRouter();
 
   useEffect(() => {
+    const fetchUserProfile = async (firebaseUser: FirebaseAuthUser) => {
+        try {
+            const userDocRef = doc(db, 'users', firebaseUser.uid);
+            const userDocSnap = await getDoc(userDocRef);
+            if (userDocSnap.exists()) {
+                setUser(userDocSnap.data() as UserProfile);
+            } else {
+                // This might happen if user document creation fails after signup.
+                // For now, we can create a temporary profile or log them out.
+                console.error("No user profile found in Firestore for UID:", firebaseUser.uid);
+                setUser({
+                  uid: firebaseUser.uid,
+                  name: firebaseUser.displayName || 'Anonymous',
+                  email: firebaseUser.email || '',
+                  role: 'patient' // default fallback
+                });
+            }
+        } catch (e) {
+            console.error("Error fetching user profile:", e);
+            setUser(null);
+        }
+    }
+
     if (firebaseUser) {
-      const appUser: User = {
-        uid: firebaseUser.uid,
-        name: firebaseUser.displayName || firebaseUser.email,
-        email: firebaseUser.email,
-        role: getRoleFromEmail(firebaseUser.email)
-      };
-      setUser(appUser);
+      fetchUserProfile(firebaseUser);
     } else {
       setUser(null);
     }
