@@ -54,7 +54,7 @@ export default function SearchPage() {
     <div className="container mx-auto px-4 md:px-6 py-8 md:py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">Find Your Doctor</h1>
-        <p className="text-lg text-muted-foreground mt-2">Search for healthcare professionals by specialty, location, and more.</p>
+        <div className="text-lg text-muted-foreground mt-2">Search for healthcare professionals by specialty, location, and more.</div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

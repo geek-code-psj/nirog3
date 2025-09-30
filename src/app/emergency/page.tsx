@@ -56,9 +56,9 @@ export default function EmergencyPage() {
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">Emergency Services</h1>
-        <p className="text-lg text-muted-foreground mt-2 max-w-3xl mx-auto">
+        <div className="text-lg text-muted-foreground mt-2 max-w-3xl mx-auto">
           Find nearby hospitals and clinics for immediate care. If location access is denied, a default list for Bhopal is shown.
-        </p>
+        </div>
       </div>
       
       {error && (

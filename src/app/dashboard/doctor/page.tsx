@@ -24,7 +24,7 @@ export default function DoctorDashboard() {
         <div className="container mx-auto px-4 py-8 md:py-12">
             <div className="mb-12">
                 <h1 className="text-3xl md:text-4xl font-bold font-headline text-primary">Dr. {user?.name}'s Dashboard</h1>
-                <p className="text-lg text-muted-foreground mt-1">Manage your practice and patient interactions.</p>
+                <div className="text-lg text-muted-foreground mt-1">Manage your practice and patient interactions.</div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -86,8 +86,8 @@ export default function DoctorDashboard() {
                                                 <AvatarFallback>{appt.name.charAt(0)}</AvatarFallback>
                                             </Avatar>
                                             <div>
-                                                <p className="font-semibold">{appt.name}</p>
-                                                <p className="text-sm text-muted-foreground">{appt.reason}</p>
+                                                <div className="font-semibold">{appt.name}</div>
+                                                <div className="text-sm text-muted-foreground">{appt.reason}</div>
                                             </div>
                                         </div>
                                         <div className="text-right">

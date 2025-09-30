@@ -35,7 +35,7 @@ export default function PatientDashboard() {
         <div className="container mx-auto px-4 py-8 md:py-12">
             <div className="mb-12">
                 <h1 className="text-3xl md:text-4xl font-bold font-headline text-primary">Welcome, {user?.name}!</h1>
-                <p className="text-lg text-muted-foreground mt-1">Here's your health summary.</p>
+                <div className="text-lg text-muted-foreground mt-1">Here's your health summary.</div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -94,15 +94,15 @@ export default function PatientDashboard() {
                             <ul className="space-y-4 text-sm">
                                 <li className="flex items-center gap-3">
                                     <div className="p-2 bg-green-100 rounded-full"><FileText className="w-4 h-4 text-green-600"/></div>
-                                    <p>Uploaded <span className="font-semibold">Blood Report.pdf</span></p>
+                                    <div>Uploaded <span className="font-semibold">Blood Report.pdf</span></div>
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <div className="p-2 bg-blue-100 rounded-full"><Stethoscope className="w-4 h-4 text-blue-600"/></div>
-                                    <p>Booked appointment with <span className="font-semibold">Dr. Rajesh Gupta</span></p>
+                                    <div>Booked appointment with <span className="font-semibold">Dr. Rajesh Gupta</span></div>
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <div className="p-2 bg-purple-100 rounded-full"><BookOpen className="w-4 h-4 text-purple-600"/></div>
-                                    <p>Completed <span className="font-semibold">Diabetes Quiz</span></p>
+                                    <div>Completed <span className="font-semibold">Diabetes Quiz</span></div>
                                 </li>
                             </ul>
                         </CardContent>

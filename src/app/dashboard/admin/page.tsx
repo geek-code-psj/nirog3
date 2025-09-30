@@ -66,7 +66,7 @@ export default function AdminDashboard() {
         <div className="container mx-auto px-4 py-8 md:py-12">
             <div className="mb-12">
                 <h1 className="text-3xl md:text-4xl font-bold font-headline text-primary">Admin Dashboard</h1>
-                <p className="text-lg text-muted-foreground mt-1">Manage Nirog application data.</p>
+                <div className="text-lg text-muted-foreground mt-1">Manage Nirog application data.</div>
             </div>
             
             <Card className="max-w-2xl mx-auto">

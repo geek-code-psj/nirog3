@@ -24,9 +24,9 @@ export default async function Home() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary font-headline">
               Your Health, In Your Language.
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground">
+            <div className="text-lg md:text-xl text-muted-foreground">
               Nirog is a multi-language platform connecting you with healthcare professionals. Find doctors, book appointments, and manage your health with ease.
-            </p>
+            </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <Button asChild size="lg">
                 <Link href="/search">Find a Doctor <ArrowRight className="ml-2" /></Link>
@@ -54,9 +54,9 @@ export default async function Home() {
        <section id="features" className="w-full py-20 md:py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Comprehensive Healthcare at Your Fingertips</h2>
-          <p className="text-muted-foreground max-w-3xl mx-auto mb-12">
+          <div className="text-muted-foreground max-w-3xl mx-auto mb-12">
             From finding the right specialist to expanding your health knowledge, Nirog offers a complete ecosystem for your well-being.
-          </p>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <Card className="text-center">
               <CardHeader>

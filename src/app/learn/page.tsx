@@ -31,7 +31,7 @@ export default function LearningLibraryPage() {
 
     const filteredContent = content.filter(c => c.type === type);
     
-    if(filteredContent.length === 0) return <p className="text-center text-muted-foreground py-16">No {type} content available yet.</p>;
+    if(filteredContent.length === 0) return <div className="text-center text-muted-foreground py-16">No {type} content available yet.</div>;
 
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
