@@ -6,7 +6,7 @@ export interface Doctor {
   languages: string[];
   rating: number;
   reviews: number;
-  image: string;
+  image: string; // Corresponds to an ID in placeholder-images.json
   isVerified?: boolean;
 }
 

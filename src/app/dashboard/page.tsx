@@ -4,6 +4,7 @@ import { useAuth } from '@/context/auth-context';
 import PatientDashboard from './patient/page';
 import DoctorDashboard from './doctor/page';
 import StudentDashboard from './student/page';
+import AdminDashboard from './admin/page';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
@@ -41,7 +42,10 @@ export default function DashboardPage() {
       return <DoctorDashboard />;
     case 'student':
       return <StudentDashboard />;
+    case 'admin':
+      return <AdminDashboard />;
     default:
+        // Fallback for any other case or if role is not defined
         return <PatientDashboard />;
   }
 }
