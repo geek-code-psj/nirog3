@@ -58,3 +58,13 @@ export interface UserProfile {
     email: string;
     role: 'patient' | 'doctor' | 'student' | 'admin';
 }
+
+export interface Booking {
+  id: string;
+  patientId: string;
+  doctorId: string;
+  date: string; // ISO string
+  slot: string; // e.g. "10:30"
+  status: 'confirmed' | 'cancelled';
+  createdAt: any; // Firestore Timestamp
+}
