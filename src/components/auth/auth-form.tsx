@@ -12,10 +12,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { useAuth } from '@/context/auth-context';
 import { Loader2 } from 'lucide-react';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useTranslation } from '@/hooks/use-translation';
+
+import { auth } from '@/lib/firebase';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from 'firebase/auth';
 
 const loginSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -25,7 +27,6 @@ const loginSchema = z.object({
 const signupSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email.' }),
-  phone: z.string().min(10, { message: 'Please enter a valid 10-digit phone number.' }).max(10),
   password: z.string().min(8, { message: 'Password must be at least 8 characters.' }),
   role: z.enum(['patient', 'doctor', 'student'], { required_error: 'Please select a role.' }),
 });
@@ -33,7 +34,6 @@ const signupSchema = z.object({
 export default function AuthForm() {
   const router = useRouter();
   const { toast } = useToast();
-  const { login } = useAuth();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState('login');
@@ -45,33 +45,40 @@ export default function AuthForm() {
 
   const signupForm = useForm<z.infer<typeof signupSchema>>({
     resolver: zodResolver(signupSchema),
-    defaultValues: { name: '', email: '', phone: '', password: ''},
+    defaultValues: { name: '', email: '', password: '' },
   });
 
-  const onLoginSubmit = (values: z.infer<typeof loginSchema>) => {
+  const onLoginSubmit = async (values: z.infer<typeof loginSchema>) => {
     setLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      // In a real app, you would get user data from the API response.
-      // The role would also come from the backend.
-      const user = { name: 'Demo User', email: values.email, role: 'patient' as const };
-      login(user);
-
+    try {
+      await signInWithEmailAndPassword(auth, values.email, values.password);
       toast({
         title: t('loginSuccessTitle'),
         description: t('loginSuccessDesc'),
       });
       router.push('/dashboard');
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: error.message,
+      });
+    } finally {
       setLoading(false);
-    }, 1000);
+    }
   };
 
-  const onSignupSubmit = (values: z.infer<typeof signupSchema>) => {
+  const onSignupSubmit = async (values: z.infer<typeof signupSchema>) => {
     setLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
+      
+      // TODO: In a real app, you would store the role in your database (e.g., Firestore)
+      // associated with the user's UID. We are not doing that here as per instructions.
+      // await db.collection('users').doc(userCredential.user.uid).set({ role: values.role });
+      
+      await updateProfile(userCredential.user, { displayName: values.name });
+
       toast({
         title: t('signupSuccessTitle'),
         description: t('signupSuccessDesc'),
@@ -79,8 +86,15 @@ export default function AuthForm() {
       setActiveTab('login');
       loginForm.setValue('email', values.email);
       signupForm.reset();
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Signup Failed',
+        description: error.message,
+      });
+    } finally {
       setLoading(false);
-    }, 1000);
+    }
   };
 
   return (
@@ -155,19 +169,6 @@ export default function AuthForm() {
                       <FormLabel>{t('email')}</FormLabel>
                       <FormControl>
                         <Input placeholder="name@example.com" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={signupForm.control}
-                  name="phone"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('phoneNumber')}</FormLabel>
-                      <FormControl>
-                        <Input placeholder="1234567890" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

@@ -7,26 +7,27 @@ import StudentDashboard from './student/page';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { Loader2 } from 'lucide-react';
 
 export default function DashboardPage() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!loading && !isAuthenticated) {
       router.push('/auth');
     }
-  }, [isAuthenticated, router]);
+  }, [isAuthenticated, loading, router]);
 
-  if (!user) {
+  if (loading || !user) {
     return (
         <div className="container mx-auto px-4 py-8 md:py-12 flex justify-center items-center h-[50vh]">
             <Card>
                 <CardHeader>
-                    <CardTitle>Loading...</CardTitle>
+                    <CardTitle className='flex items-center gap-2'><Loader2 className="animate-spin" /> Loading Dashboard...</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p>Please wait while we load your dashboard.</p>
+                    <p>Please wait while we load your information.</p>
                 </CardContent>
             </Card>
       </div>
@@ -41,8 +42,6 @@ export default function DashboardPage() {
     case 'student':
       return <StudentDashboard />;
     default:
-        // Redirect to a generic page or show an error if role is unknown
-        router.push('/');
-        return null;
+        return <PatientDashboard />;
   }
 }
