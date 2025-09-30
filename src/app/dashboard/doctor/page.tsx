@@ -7,6 +7,8 @@ import { useTranslation } from '@/hooks/use-translation';
 import { ShieldCheck, Calendar, Users, BarChart } from 'lucide-react';
 import { mockPatients } from '@/lib/mocks/patients';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import React from 'react';
+
 
 export default function DoctorDashboard() {
     const { user } = useAuth();
@@ -114,9 +116,4 @@ export default function DoctorDashboard() {
             </div>
         </div>
     );
-}
-
-// Mock patients data for the dashboard
-namespace mockPatients {
-    export const length = 152;
 }

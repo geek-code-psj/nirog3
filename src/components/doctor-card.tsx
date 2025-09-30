@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -21,8 +23,8 @@ export default function DoctorCard({ doctor, showBookButton = true }: DoctorCard
 
   return (
     <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
-      <CardHeader className="flex flex-row items-start gap-4 bg-secondary/30">
-        <Avatar className="h-20 w-20 border-2 border-background shadow-sm">
+      <CardHeader className="flex flex-row items-start gap-4 bg-secondary/30 p-4">
+        <Avatar className="h-24 w-24 border-2 border-background shadow-sm">
           {doctorImage ? (
              <AvatarImage src={doctorImage.imageUrl} alt={doctor.name} data-ai-hint={doctorImage.imageHint}/>
           ) : (
@@ -43,7 +45,7 @@ export default function DoctorCard({ doctor, showBookButton = true }: DoctorCard
           </div>
         </div>
       </CardHeader>
-      <CardContent className="flex-1 space-y-3 pt-6">
+      <CardContent className="flex-1 space-y-3 p-4">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <MapPin className="w-4 h-4 shrink-0" />
           <span>{doctor.location}</span>
@@ -60,7 +62,7 @@ export default function DoctorCard({ doctor, showBookButton = true }: DoctorCard
         </div>
       </CardContent>
       {showBookButton && (
-        <CardFooter>
+        <CardFooter className="p-4">
           <Button className="w-full" asChild>
             <Link href={`/book?doctorId=${doctor.id}`}>{t('bookAppointment')}</Link>
           </Button>

@@ -1,7 +1,8 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Phone, MapPin, Hospital } from 'lucide-react';
+import { Phone, MapPin, Hospital, Globe } from 'lucide-react';
 import type { Clinic } from '@/lib/types';
+import { Button } from './ui/button';
 
 interface ClinicCardProps {
   clinic: Clinic;
@@ -39,8 +40,9 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
             </div>
         </div>
       </CardContent>
-      <CardFooter>
-        <p className="text-xs text-muted-foreground">Please call ahead for emergencies.</p>
+      <CardFooter className="flex gap-2">
+        <Button className="w-full"><Phone className="mr-2"/>Call Now</Button>
+        <Button variant="outline" className="w-full"><Globe className="mr-2"/>Website</Button>
       </CardFooter>
     </Card>
   );

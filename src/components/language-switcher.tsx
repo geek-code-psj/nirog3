@@ -7,7 +7,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { Globe, Languages } from 'lucide-react';
+import { Languages } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
 
 export default function LanguageSwitcher() {

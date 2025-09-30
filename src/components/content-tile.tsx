@@ -44,12 +44,12 @@ export default function ContentTile({ content }: ContentTileProps) {
           {getMeta()}
         </div>
       </CardContent>
-      <CardFooter className="p-4 pt-0">
+      {content.progress !== undefined && <CardFooter className="p-4 pt-0">
         <div className="w-full space-y-1">
           <Progress value={content.progress} />
           <p className="text-xs text-muted-foreground">{content.progress}% complete</p>
         </div>
-      </CardFooter>
+      </CardFooter>}
     </Card>
   );
 }

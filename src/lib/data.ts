@@ -10,6 +10,7 @@ export const doctors: Doctor[] = [
     rating: 4.9,
     reviews: 182,
     image: 'doc-1',
+    isVerified: true,
   },
   {
     id: 'doc-2',
@@ -20,6 +21,7 @@ export const doctors: Doctor[] = [
     rating: 4.8,
     reviews: 215,
     image: 'doc-2',
+    isVerified: true,
   },
   {
     id: 'doc-3',
@@ -30,6 +32,7 @@ export const doctors: Doctor[] = [
     rating: 4.9,
     reviews: 310,
     image: 'doc-3',
+    isVerified: false,
   },
   {
     id: 'doc-4',
@@ -40,6 +43,7 @@ export const doctors: Doctor[] = [
     rating: 4.7,
     reviews: 450,
     image: 'doc-4',
+    isVerified: true,
   },
   {
     id: 'doc-5',
@@ -50,6 +54,7 @@ export const doctors: Doctor[] = [
     rating: 4.8,
     reviews: 280,
     image: 'doc-5',
+    isVerified: false,
   },
   {
     id: 'doc-6',
@@ -60,6 +65,7 @@ export const doctors: Doctor[] = [
     rating: 4.9,
     reviews: 190,
     image: 'doc-6',
+    isVerified: true,
   },
 ];
 

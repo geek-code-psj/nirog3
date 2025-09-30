@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -192,10 +192,10 @@ export default function DoctorVerificationPage() {
                             render={() => (
                                 <FormItem>
                                     <FormControl>
-                                        <div className="border-2 border-dashed border-muted-foreground/50 rounded-lg p-8 text-center">
+                                        <div className="border-2 border-dashed border-muted-foreground/50 rounded-lg p-8 text-center relative hover:border-primary transition-colors">
                                             <Upload className="mx-auto h-12 w-12 text-muted-foreground" />
                                             <p className="mt-4 text-muted-foreground">Drag & drop files here, or click to select files</p>
-                                            <Input type="file" multiple onChange={handleFileChange} className="opacity-0 absolute inset-0 w-full h-full cursor-pointer" />
+                                            <Input type="file" multiple onChange={handleFileChange} className="opacity-0 absolute inset-0 w-full h-full cursor-pointer" accept={ACCEPTED_FILE_TYPES.join(',')} />
                                         </div>
                                     </FormControl>
                                      <FormMessage />

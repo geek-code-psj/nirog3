@@ -2,7 +2,7 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { FileText, ImageIcon, MoreVertical, Share2, Trash2 } from 'lucide-react';
+import { FileText, ImageIcon, MoreVertical, Share2, Trash2, Eye } from 'lucide-react';
 import type { MedicalRecord } from '@/lib/types';
 import {
   DropdownMenu,
@@ -61,7 +61,7 @@ export default function RecordCard({ record, onShare, onDelete, onView }: Record
         </div>
       </CardContent>
       <CardFooter>
-        <Button variant="outline" className="w-full" onClick={() => onView(record)}>View Details</Button>
+        <Button variant="outline" className="w-full" onClick={() => onView(record)}><Eye className="mr-2 h-4 w-4"/>View Details</Button>
       </CardFooter>
     </Card>
   );
