@@ -26,8 +26,8 @@ export interface MedicalRecord {
   date: string;
   tags: string[];
   fileUrl: string;
+  storagePath: string;
   sharedWith: string[]; // doctor ids
-  userId: string;
 }
 
 export interface TimeSlot {

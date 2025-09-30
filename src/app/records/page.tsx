@@ -1,12 +1,11 @@
 'use client';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { MedicalRecord } from '@/lib/types';
-import { mockRecords, uploadRecord } from '@/lib/mocks/records';
 import RecordCard from '@/components/record-card';
 import RecordFilters, { RecordFilters as IRecordFilters } from '@/components/record-filters';
 import ShareWithDoctorModal from '@/components/share-with-doctor-modal';
 import { Button } from '@/components/ui/button';
-import { Upload, FileText, Info } from 'lucide-react';
+import { Upload, FileText, Info, Loader2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -17,15 +16,34 @@ import {
 import { Input } from '@/components/ui/input';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/context/auth-context';
+import { uploadRecord, fetchRecords, deleteRecord, updateRecordSharing } from '@/lib/firebase/records';
 
 export default function RecordsPage() {
-  const [records, setRecords] = useState<MedicalRecord[]>(mockRecords);
+  const { user } = useAuth();
+  const [records, setRecords] = useState<MedicalRecord[]>([]);
   const [filters, setFilters] = useState<IRecordFilters>({ query: '', type: 'all', sortBy: 'date-desc' });
   const [isShareModalOpen, setShareModalOpen] = useState(false);
   const [isViewModalOpen, setViewModalOpen] = useState(false);
   const [isUploadModalOpen, setUploadModalOpen] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState<MedicalRecord | null>(null);
+  const [loading, setLoading] = useState(true);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (user?.uid) {
+      setLoading(true);
+      fetchRecords(user.uid)
+        .then(userRecords => {
+          setRecords(userRecords);
+        })
+        .catch(err => {
+          console.error(err);
+          toast({ variant: 'destructive', title: 'Error', description: 'Failed to fetch medical records.' });
+        })
+        .finally(() => setLoading(false));
+    }
+  }, [user, toast]);
 
   const handleShareClick = (record: MedicalRecord) => {
     setSelectedRecord(record);
@@ -38,30 +56,38 @@ export default function RecordsPage() {
   };
 
   const handleShareSubmit = async (recordId: string, doctorIds: string[]) => {
-    // TODO: Replace with real API call to update sharing permissions
-    console.log(`Sharing record ${recordId} with doctors: ${doctorIds.join(', ')}`);
-    await new Promise(resolve => setTimeout(resolve, 500));
-    setRecords(prevRecords => prevRecords.map(r => r.id === recordId ? { ...r, sharedWith: doctorIds } : r));
+    if (!user) return;
+    try {
+      await updateRecordSharing(user.uid, recordId, doctorIds);
+      setRecords(prevRecords => prevRecords.map(r => r.id === recordId ? { ...r, sharedWith: doctorIds } : r));
+    } catch (error) {
+       toast({ variant: 'destructive', title: 'Error', description: 'Failed to update sharing permissions.' });
+    }
   };
   
-  const handleDelete = (recordId: string) => {
-    // TODO: Replace with real API call
+  const handleDelete = async (recordId: string) => {
+    if (!user) return;
     if(window.confirm("Are you sure you want to delete this record? This action cannot be undone.")){
-        setRecords(prev => prev.filter(r => r.id !== recordId));
-        toast({ title: 'Record Deleted', description: 'The medical record has been permanently deleted.' });
+        try {
+            await deleteRecord(user.uid, recordId);
+            setRecords(prev => prev.filter(r => r.id !== recordId));
+            toast({ title: 'Record Deleted', description: 'The medical record has been permanently deleted.' });
+        } catch (error) {
+            toast({ variant: 'destructive', title: 'Error', description: 'Failed to delete record.' });
+        }
     }
   }
   
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) {
+    if (file && user) {
       setUploadModalOpen(false);
       toast({ title: "Uploading record...", description: file.name });
-      const result = await uploadRecord(file);
-      if (result.success && result.newRecord) {
-        setRecords(prev => [result.newRecord!, ...prev]);
+      try {
+        const newRecord = await uploadRecord(user.uid, file);
+        setRecords(prev => [newRecord, ...prev]);
         toast({ title: "Upload complete!", description: `${file.name} has been added to your records.` });
-      } else {
+      } catch (error) {
         toast({ variant: 'destructive', title: "Upload Failed", description: "Could not upload the record." });
       }
     }
@@ -82,6 +108,14 @@ export default function RecordsPage() {
         return filtered.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     }
   }, [records, filters]);
+  
+  if (loading) {
+    return (
+        <div className="container mx-auto px-4 py-8 md:py-12 flex justify-center items-center h-[50vh]">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+    )
+  }
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
