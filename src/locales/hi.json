@@ -38,5 +38,15 @@
     "loginSuccessTitle": "लॉगिन सफल",
     "loginSuccessDesc": "वापसी पर स्वागत है!",
     "signupSuccessTitle": "साइनअप सफल",
-    "signupSuccessDesc": "अब आप अपने नए खाते से लॉग इन कर सकते हैं।"
+    "signupSuccessDesc": "अब आप अपने नए खाते से लॉग इन कर सकते हैं।",
+    "emergency": "आपातकालीन",
+    "records": "मेरे रिकॉर्ड",
+    "learning": "सीखना",
+    "verifyAccount": "खाता सत्यापित करें",
+    "nextAppointment": "अगला अपॉइंटमेंट",
+    "quickActions": "त्वरित कार्रवाइयां",
+    "recentActivity": "हाल की गतिविधि",
+    "videos": "वीडियो",
+    "documents": "दस्तावेज़",
+    "quizzes": "क्विज़"
 }

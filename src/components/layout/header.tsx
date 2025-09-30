@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { LogOut, User as UserIcon } from 'lucide-react';
+import { LogOut, User as UserIcon, BookOpen, Stethoscope, HeartPulse, ShieldCheck, FileText } from 'lucide-react';
 
 import Logo from '@/components/logo';
 import LanguageSwitcher from '@/components/language-switcher';
@@ -42,13 +42,24 @@ export default function Header() {
           <div className="md:hidden">
             <Logo />
           </div>
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" asChild>
-              <Link href="/search">{t('findDoctor')}</Link>
+          <div className="flex items-center gap-1 md:gap-4">
+             <Button variant="ghost" asChild>
+              <Link href="/search"><Stethoscope className="md:mr-2 h-4 w-4"/> <span className="hidden md:inline">{t('findDoctor')}</span></Link>
             </Button>
-            {isAuthenticated && (
+            <Button variant="ghost" asChild>
+              <Link href="/emergency"><HeartPulse className="md:mr-2 h-4 w-4"/> <span className="hidden md:inline">{t('emergency')}</span></Link>
+            </Button>
+             <Button variant="ghost" asChild>
+              <Link href="/learn"><BookOpen className="md:mr-2 h-4 w-4"/> <span className="hidden md:inline">{t('learning')}</span></Link>
+            </Button>
+            {isAuthenticated && user?.role === 'patient' && (
                 <Button variant="ghost" asChild>
-                    <Link href="/dashboard">{t('dashboard')}</Link>
+                    <Link href="/records"><FileText className="md:mr-2 h-4 w-4"/> <span className="hidden md:inline">{t('records')}</span></Link>
+                </Button>
+            )}
+             {isAuthenticated && user?.role === 'doctor' && (
+                <Button variant="ghost" asChild>
+                    <Link href="/verify/doctor"><ShieldCheck className="md:mr-2 h-4 w-4"/> <span className="hidden md:inline">{t('verifyAccount')}</span></Link>
                 </Button>
             )}
           </div>
@@ -75,7 +86,7 @@ export default function Header() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => router.push('/dashboard')}>
                     <UserIcon className="mr-2 h-4 w-4" />
-                    <span>{t('profile')}</span>
+                    <span>{t('dashboard')}</span>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout}>

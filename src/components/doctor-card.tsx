@@ -3,17 +3,19 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Star, MapPin, Languages } from 'lucide-react';
+import { Star, MapPin, Languages, ShieldCheck } from 'lucide-react';
 import type { Doctor } from '@/lib/types';
 import placeholderImages from '@/lib/placeholder-images.json';
 import { useTranslation } from '@/hooks/use-translation';
+import Link from 'next/link';
 
 
 interface DoctorCardProps {
   doctor: Doctor;
+  showBookButton?: boolean;
 }
 
-export default function DoctorCard({ doctor }: DoctorCardProps) {
+export default function DoctorCard({ doctor, showBookButton = true }: DoctorCardProps) {
   const { t } = useTranslation();
   const doctorImage = placeholderImages.find((img) => img.id === doctor.image);
 
@@ -29,7 +31,10 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
           <AvatarFallback>{doctor.name.charAt(0)}</AvatarFallback>
         </Avatar>
         <div className="flex-1">
-          <CardTitle className="text-xl">{doctor.name}</CardTitle>
+          <CardTitle className="text-xl flex items-center gap-2">
+            {doctor.name}
+            {doctor.isVerified && <ShieldCheck className="w-5 h-5 text-green-500 fill-current" title="Verified"/>}
+          </CardTitle>
           <CardDescription className="text-primary font-medium">{doctor.specialty}</CardDescription>
           <div className="flex items-center gap-1 mt-2 text-sm text-muted-foreground">
             <Star className="w-4 h-4 fill-yellow-400 text-yellow-500" />
@@ -54,11 +59,13 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
           </div>
         </div>
       </CardContent>
-      <CardFooter>
-        <Button className="w-full" variant="secondary">
-          {t('bookAppointment')}
-        </Button>
-      </CardFooter>
+      {showBookButton && (
+        <CardFooter>
+          <Button className="w-full" asChild>
+            <Link href={`/book?doctorId=${doctor.id}`}>{t('bookAppointment')}</Link>
+          </Button>
+        </CardFooter>
+      )}
     </Card>
   );
 }

@@ -38,5 +38,15 @@
     "loginSuccessTitle": "உள்நுழைவு வெற்றி",
     "loginSuccessDesc": "மீண்டும் வரவேற்கிறோம்!",
     "signupSuccessTitle": "பதிவு வெற்றி",
-    "signupSuccessDesc": "நீங்கள் இப்போது உங்கள் புதிய கணக்கில் உள்நுழையலாம்."
+    "signupSuccessDesc": "நீங்கள் இப்போது உங்கள் புதிய கணக்கில் உள்நுழையலாம்.",
+    "emergency": "அவசரம்",
+    "records": "எனது பதிவுகள்",
+    "learning": "கற்றல்",
+    "verifyAccount": "கணக்கைச் சரிபார்க்கவும்",
+    "nextAppointment": "அடுத்த சந்திப்பு",
+    "quickActions": "விரைவு நடவடிக்கைகள்",
+    "recentActivity": "சமீபத்திய செயல்பாடு",
+    "videos": "காணொளிகள்",
+    "documents": "ஆவணங்கள்",
+    "quizzes": "வினாடி வினாக்கள்"
 }

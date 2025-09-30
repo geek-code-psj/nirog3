@@ -1,0 +1,48 @@
+import type { Doctor } from '@/lib/types';
+
+export const mockDoctors: Doctor[] = [
+  {
+    id: 'doc-1',
+    name: 'Dr. Anjali Sharma',
+    specialty: 'Cardiologist',
+    location: 'Delhi, India',
+    languages: ['English', 'Hindi'],
+    rating: 4.9,
+    reviews: 182,
+    image: 'doc-1',
+    isVerified: true,
+  },
+  {
+    id: 'doc-2',
+    name: 'Dr. Rajesh Gupta',
+    specialty: 'Dermatologist',
+    location: 'Mumbai, India',
+    languages: ['English', 'Hindi', 'Marathi'],
+    rating: 4.8,
+    reviews: 215,
+    image: 'doc-2',
+    isVerified: true,
+  },
+  {
+    id: 'doc-3',
+    name: 'Dr. Priya Singh',
+    specialty: 'Pediatrician',
+    location: 'Chennai, India',
+    languages: ['English', 'Tamil'],
+    rating: 4.9,
+    reviews: 310,
+    image: 'doc-3',
+    isVerified: false,
+  },
+  {
+    id: 'doc-4',
+    name: 'Dr. Sameer Khan',
+    specialty: 'General Physician',
+    location: 'Bangalore, India',
+    languages: ['English', 'Hindi', 'Kannada'],
+    rating: 4.7,
+    reviews: 450,
+    image: 'doc-4',
+    isVerified: true,
+  },
+];

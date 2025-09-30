@@ -38,5 +38,15 @@
     "loginSuccessTitle": "Login Successful",
     "loginSuccessDesc": "Welcome back!",
     "signupSuccessTitle": "Signup Successful",
-    "signupSuccessDesc": "You can now log in with your new account."
+    "signupSuccessDesc": "You can now log in with your new account.",
+    "emergency": "Emergency",
+    "records": "My Records",
+    "learning": "Learning",
+    "verifyAccount": "Verify Account",
+    "nextAppointment": "Next Appointment",
+    "quickActions": "Quick Actions",
+    "recentActivity": "Recent Activity",
+    "videos": "Videos",
+    "documents": "Documents",
+    "quizzes": "Quizzes"
 }

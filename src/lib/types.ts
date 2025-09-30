@@ -7,6 +7,7 @@ export interface Doctor {
   rating: number;
   reviews: number;
   image: string;
+  isVerified?: boolean;
 }
 
 export interface Clinic {
@@ -16,4 +17,36 @@ export interface Clinic {
   address: string;
   phone: string;
   services: string[];
+}
+
+export interface MedicalRecord {
+  id: string;
+  title: string;
+  type: 'pdf' | 'image';
+  date: string;
+  tags: string[];
+  fileUrl: string;
+  sharedWith: string[]; // doctor ids
+}
+
+export interface TimeSlot {
+  time: string;
+  available: boolean;
+}
+
+export interface LearningContent {
+    id: string;
+    title: string;
+    type: 'video' | 'pdf' | 'quiz';
+    thumbnail: string;
+    duration?: string; // for videos
+    pages?: number; // for pdfs
+    questions?: number; // for quizzes
+    progress: number;
+}
+
+export interface MCQ {
+    question: string;
+    options: string[];
+    correctAnswer: number;
 }
